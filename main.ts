@@ -38,12 +38,17 @@ function listFiles(dir: string): string[] {
   return found;
 }
 
+/** The screenshot names in cover-first order: the dossier takes them by name, so the first is the cover the judge sees large. */
+function screenshotOrder(shotsDir: string): string[] {
+  return listFiles(shotsDir).filter((f) => /\.(jpe?g|png)$/i.test(f));
+}
+
 /** What is being handed in, one line per fact, printed for the person running the program (never written to the output). */
 function handInReport(gameDir: string, shotsDir: string): string[] {
   const files = listFiles(gameDir);
   const scripts = files.filter((f) => f.endsWith('.js') && !f.startsWith('vendor/') && !f.endsWith('.min.js'));
   const bytes = scripts.reduce((sum, f) => sum + statSync(join(gameDir, f)).size, 0);
-  const shots = listFiles(shotsDir).map((f) => `${f} (${statSync(join(shotsDir, f)).size} bytes)`);
+  const shots = screenshotOrder(shotsDir).map((f, i) => `${i === 0 ? 'cover ' : ''}${f} (${statSync(join(shotsDir, f)).size} bytes)`);
   return [
     `game: ${files.length} files, ${scripts.length} own scripts, ${bytes} bytes of own source`,
     `vendored libraries: ${files.filter((f) => f.startsWith('vendor/') || f.endsWith('.min.js')).join(', ') || 'none'}`,

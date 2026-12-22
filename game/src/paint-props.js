@@ -135,15 +135,16 @@ export function paintPainting(ctx, f) {
   const w = 176;
   const h = 96;
   if (f.painting) {
-    // painting flipped up: a thin slanted strip near the top of the recess
-    ctx.fillStyle = 'rgba(0,0,0,0.4)';
-    ctx.fillRect(x + 8, y + 22, w - 16, 10);
+    // the painting swung up on its hinge: a foreshortened gilt frame above the recess, picture squashed flat inside it
+    softShadow(ctx, x + w / 2, y + 34, 110, 8, 0.5);
+    ctx.fillStyle = linear(ctx, 0, y - 8, 0, y + 22, [[0, '#fff0a8'], [1, '#8a6322']]);
+    ctx.beginPath(); ctx.moveTo(x - 10, y - 8); ctx.lineTo(x + w + 10, y - 8); ctx.lineTo(x + w - 2, y + 22); ctx.lineTo(x + 2, y + 22); ctx.closePath(); ctx.fill();
     ctx.save();
-    ctx.beginPath(); ctx.moveTo(x - 6, y - 4); ctx.lineTo(x + w + 6, y - 4); ctx.lineTo(x + w - 2, y + 24); ctx.lineTo(x + 2, y + 24); ctx.closePath();
-    ctx.fillStyle = '#c9983a'; ctx.fill();
-    ctx.beginPath(); ctx.moveTo(x + 4, y); ctx.lineTo(x + w - 4, y); ctx.lineTo(x + w - 8, y + 18); ctx.lineTo(x + 8, y + 18); ctx.closePath();
+    ctx.beginPath(); ctx.moveTo(x - 2, y - 3); ctx.lineTo(x + w + 2, y - 3); ctx.lineTo(x + w - 8, y + 17); ctx.lineTo(x + 8, y + 17); ctx.closePath();
     ctx.clip();
-    ctx.fillStyle = '#e8806a'; ctx.fillRect(x, y, w, 20);
+    ctx.translate(x, y - 3);
+    ctx.scale(1, 0.21);
+    paintLighthousePicture(ctx, 0, 0, w, h);
     ctx.restore();
     return;
   }
@@ -174,13 +175,17 @@ export function paintSafe(ctx, f) {
   ctx.fillStyle = '#0c0a10';
   ctx.fillRect(x - 10, y - 8, w + 20, h + 16);
   if (f.safe) {
-    ctx.fillStyle = '#171420';
+    // door swung wide to the left, thick steel edge, an empty shelf-lined interior
+    ctx.fillStyle = '#1b1722';
     ctx.fillRect(x, y, w, h);
-    ctx.fillStyle = 'rgba(0,0,0,0.5)';
-    ctx.fillRect(x + 8, y + 8, w - 16, h - 16);
-    ctx.fillStyle = linear(ctx, x - 22, 0, x + 18, 0, [[0, '#8f9aa8'], [1, '#3a4452']]);
-    ctx.beginPath(); ctx.moveTo(x - 22, y - 4); ctx.lineTo(x + 18, y + 8); ctx.lineTo(x + 18, y + h - 8); ctx.lineTo(x - 22, y + h + 4); ctx.fill();
-    label(ctx, 'SAFE OPEN', x + w / 2, y + h / 2 + 6, 19, '#7de08a', 'center');
+    ctx.fillStyle = linear(ctx, 0, y, 0, y + h, [[0, '#2b2736'], [1, '#0e0c14']]);
+    ctx.fillRect(x + 6, y + 6, w - 12, h - 12);
+    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+    ctx.fillRect(x + 6, y + h / 2, w - 12, 3);
+    ctx.fillStyle = linear(ctx, x - 30, 0, x + 4, 0, [[0, '#c4ced8'], [1, '#56606e']]);
+    ctx.beginPath(); ctx.moveTo(x - 30, y - 2); ctx.lineTo(x + 4, y + 10); ctx.lineTo(x + 4, y + h - 10); ctx.lineTo(x - 30, y + h + 2); ctx.closePath(); ctx.fill();
+    drawDial(ctx, x - 13, y + h / 2, 12, 0, true);
+    label(ctx, 'SAFE OPEN', x + w / 2 + 4, y + h / 2 + 6, 19, '#7de08a', 'center');
     return;
   }
   ctx.fillStyle = linear(ctx, x, y, x + w, y + h, [[0, '#a9b4c0'], [0.5, '#6b7886'], [1, '#3a4452']]);

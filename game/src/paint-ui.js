@@ -200,7 +200,7 @@ export function drawHover(ctx, spot, t, flags) {
 }
 
 function dim(ctx) {
-  ctx.fillStyle = 'rgba(6,4,12,0.68)';
+  ctx.fillStyle = 'rgba(6,4,12,0.42)';
   ctx.fillRect(0, 0, W, H);
 }
 
@@ -217,8 +217,8 @@ function panelFrame(ctx, r, title, sub) {
   ctx.lineWidth = 1.5;
   roundPath(ctx, r.x + 8, r.y + 8, r.w - 16, r.h - 16, 14);
   ctx.stroke();
-  label(ctx, title, r.x + 28, r.y + 46, 30, GOLD);
-  if (sub) label(ctx, sub, r.x + 28, r.y + 78, 19, '#d8cfe8', 'left', '600');
+  label(ctx, title, r.x + 28, r.y + 48, 38, GOLD);
+  if (sub) label(ctx, sub, r.x + 28, r.y + 82, 19, '#d8cfe8', 'left', '600');
   ctx.fillStyle = '#6e1f2f';
   ctx.beginPath(); ctx.arc(CLOSE.x + 17, CLOSE.y + 17, 17, 0, TAU); ctx.fill();
   ctx.strokeStyle = '#ffd877'; ctx.lineWidth = 2; ctx.stroke();
@@ -264,7 +264,7 @@ export function drawKeypadPanel(ctx, g, ui) {
   }
   KEYS.forEach((b) => button(ctx, b, b.n, 28, ui.hot === `key${b.n}`));
   // the ledger reminder, if found
-  const r = { x: 690, y: 172, w: 300, h: 392 };
+  const r = { x: 686, y: 172, w: 330, h: 392 };
   ctx.save();
   ctx.translate(r.x + r.w / 2, r.y + r.h / 2);
   ctx.rotate(0.03);
@@ -275,7 +275,7 @@ export function drawKeypadPanel(ctx, g, ui) {
   ctx.restore();
   if (g.inv.includes('ledger')) {
     ink(ctx, 'LEDGER PAGE', r.x + 24, r.y + 48, 26, '#8a1f2f', '800');
-    ['Door code is four digits.', 'Count, in this order:', '1. the CANDLES', '2. the OWLS', '3. the STARS', '4. the HOURGLASSES', '', 'Count what is in the room.'].forEach((ln, i) => ink(ctx, ln, r.x + 24, r.y + 98 + i * 36, 21, '#3a2414', '700'));
+    ['Door code is four digits.', 'Count, in this order:', '1. the CANDLES', '2. the OWLS', '3. the STARS', '4. the HOURGLASSES', '', 'Count them in the room.'].forEach((ln, i) => ink(ctx, ln, r.x + 24, r.y + 98 + i * 36, 21, '#3a2414', '700'));
   } else {
     ink(ctx, 'No notes yet.', r.x + 24, r.y + 60, 22, '#3a2414');
   }

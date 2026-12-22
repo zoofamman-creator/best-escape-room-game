@@ -23,8 +23,8 @@ export function applyShot(name, g, ui) {
   if (name === 'room') {
     playTo(g, { time: 301, upTo: 'chest' });
     g.hintsUsed = 1;
-    g.sel = g.inv.indexOf('bow');
-    g.log = 'Both locks are open: you hold the KEY BOW and the KEY BLADE. Click one, then the other, to join them.';
+    P.combine(g, 'bow', 'blade');
+    g.log = 'The halves click into a BRASS KEY. It is selected: click the exit door to try it.';
     ui.focusId = 'door';
     ui.keyboardFocus = true;
     return true;

@@ -51,7 +51,11 @@ function roomCache() {
   return cache;
 }
 
-function announce(msg) { statusEl.textContent = msg; }
+/** The log line for screen readers, and a short title hint so the tab shows progress. */
+function announce(msg) {
+  statusEl.textContent = msg;
+  document.title = `The Watchmaker's Attic - ${P.OBJECTIVES[P.stage(g)]}`;
+}
 
 function closePanel() {
   ui.panel = null;
