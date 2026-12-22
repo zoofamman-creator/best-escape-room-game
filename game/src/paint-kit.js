@@ -95,6 +95,15 @@ export function sparkle(ctx, x, y, r, color) {
   ctx.fill();
 }
 
+/** Plain dark ink text for paper (no outline). */
+export function ink(ctx, text, x, y, size, color = '#3a2414', weight = '700') {
+  ctx.font = `${weight} ${size}px "Trebuchet MS", "Segoe UI", sans-serif`;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = color;
+  ctx.fillText(text, x, y);
+}
+
 /** Text with a dark outline so labels stay readable on any painted background. */
 export function label(ctx, text, x, y, size, color = '#fff', align = 'left', weight = '700') {
   ctx.font = `${weight} ${size}px "Trebuchet MS", "Segoe UI", sans-serif`;

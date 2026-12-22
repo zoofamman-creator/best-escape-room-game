@@ -3,7 +3,7 @@
 // the title screen and the win screen with stats. All text is 17px or larger at the 1280-wide canvas.
 import { H, HUD, W } from './config.js';
 import { CLOCK_TIME, drawClockFace, drawDial } from './paint-props.js';
-import { label, linear, roundPath, softShadow, sparkle } from './paint-kit.js';
+import { ink, label, linear, roundPath, softShadow, sparkle } from './paint-kit.js';
 import { ITEMS, OBJECTIVES, cluesSeen, fmtTime, stage, stars } from './puzzle.js';
 
 const TAU = Math.PI * 2;
@@ -19,7 +19,7 @@ export const PANEL = { x: 250, y: 76, w: 780, h: 548 };
 export const CLOSE = { x: PANEL.x + PANEL.w - 46, y: PANEL.y + 12, w: 34, h: 34 };
 export const KEYS = (() => {
   const names = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', 'OK'];
-  return names.map((n, i) => ({ n, x: 330 + (i % 3) * 108, y: 250 + Math.floor(i / 3) * 74, w: 96, h: 62 }));
+  return names.map((n, i) => ({ n, x: 330 + (i % 3) * 108, y: 278 + Math.floor(i / 3) * 70, w: 96, h: 60 }));
 })();
 
 const inside = (r, x, y) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
@@ -253,18 +253,18 @@ export function drawKeypadPanel(ctx, g, ui) {
   const k = ui.keypad;
   panelFrame(ctx, PANEL, 'LOCK 2 OF 3: 4-DIGIT KEYPAD', 'The iron chest under the window. Type or click the code.');
   for (let i = 0; i < 4; i += 1) {
-    const r = { x: 330 + i * 80, y: 150, w: 68, h: 80 };
+    const r = { x: 330 + i * 80, y: 172, w: 68, h: 86 };
     roundPath(ctx, r.x, r.y, r.w, r.h, 8);
     ctx.fillStyle = '#0c1a12';
     ctx.fill();
     ctx.strokeStyle = k.flash > 0 ? '#ff7a6a' : '#7de08a';
     ctx.lineWidth = 3;
     ctx.stroke();
-    label(ctx, k.code[i] || '_', r.x + r.w / 2, r.y + 58, 52, k.flash > 0 ? '#ff7a6a' : '#7de08a', 'center', '800');
+    label(ctx, k.code[i] || '_', r.x + r.w / 2, r.y + 62, 54, k.flash > 0 ? '#ff7a6a' : '#7de08a', 'center', '800');
   }
   KEYS.forEach((b) => button(ctx, b, b.n, 28, ui.hot === `key${b.n}`));
   // the ledger reminder, if found
-  const r = { x: 690, y: 150, w: 300, h: 384 };
+  const r = { x: 690, y: 172, w: 300, h: 392 };
   ctx.save();
   ctx.translate(r.x + r.w / 2, r.y + r.h / 2);
   ctx.rotate(0.03);
@@ -274,10 +274,10 @@ export function drawKeypadPanel(ctx, g, ui) {
   ctx.fillRect(-r.w / 2, r.h / 2 - 10, r.w, 10);
   ctx.restore();
   if (g.inv.includes('ledger')) {
-    label(ctx, 'LEDGER PAGE', r.x + 24, r.y + 46, 24, '#6e1f2f');
-    ['Door code is four digits.', 'Count, in this order:', '1. the CANDLES', '2. the OWLS', '3. the STARS', '4. the HOURGLASSES', '', 'Count what is in the room.'].forEach((ln, i) => label(ctx, ln, r.x + 24, r.y + 92 + i * 34, 20, '#3a2414', 'left', '700'));
+    ink(ctx, 'LEDGER PAGE', r.x + 24, r.y + 48, 26, '#8a1f2f', '800');
+    ['Door code is four digits.', 'Count, in this order:', '1. the CANDLES', '2. the OWLS', '3. the STARS', '4. the HOURGLASSES', '', 'Count what is in the room.'].forEach((ln, i) => ink(ctx, ln, r.x + 24, r.y + 98 + i * 36, 21, '#3a2414', '700'));
   } else {
-    label(ctx, 'No notes yet.', r.x + 24, r.y + 60, 22, '#3a2414');
+    ink(ctx, 'No notes yet.', r.x + 24, r.y + 60, 22, '#3a2414');
   }
 }
 

@@ -139,6 +139,7 @@ export function useItemOn(g, item, id) {
   const f = g.flags;
   if (item === 'winder' && id === 'painting' && !f.painting) {
     f.painting = true;
+    g.sel = -1;
     return say(g, 'Crank turned: gears clatter and the painting swings up. A SAFE!', 'success', { reveal: 'safe' });
   }
   if (item === 'key' && id === 'door') {

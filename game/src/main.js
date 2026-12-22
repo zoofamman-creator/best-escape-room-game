@@ -270,14 +270,14 @@ function draw() {
   drawBadges();
   const focusId = ui.keyboardFocus ? ui.focusId : ui.hoverId;
   UI.drawHover(ctx, ui.panel ? null : SPOTS.find((s) => s.id === focusId && !(s.id === 'safe' && !g.flags.painting)), clock, g.flags);
-  UI.drawHud(ctx, g);
-  UI.drawLog(ctx, g);
-  UI.drawInventory(ctx, g, ui);
-  if (g.screen === 'win') { UI.drawWin(ctx, g, clock); return; }
   if (ui.panel === 'dial') UI.drawDialPanel(ctx, g, ui);
   else if (ui.panel === 'keypad') UI.drawKeypadPanel(ctx, g, ui);
   else if (ui.panel === 'clock') UI.drawClockPanel(ctx);
   else if (ui.panel === 'note') UI.drawNotePanel(ctx, ui.note);
+  UI.drawHud(ctx, g);
+  UI.drawInventory(ctx, g, ui);
+  UI.drawLog(ctx, g);
+  if (g.screen === 'win') UI.drawWin(ctx, g, clock);
 }
 
 /** Advances the game by dt seconds and draws one frame. Exposed so tools can step it without a real-time loop. */
