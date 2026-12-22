@@ -2,7 +2,7 @@
 // swings up off the wall safe, the safe with its dial, the iron chest with its keypad, and the exit door.
 import { label, linear, rng, roundPath, shade, softShadow, sparkle, wood } from './paint-kit.js';
 
-export const CLOCK = { cx: 670, cy: 182, r: 86 }; // the room clock; the zoom panel draws the same face larger
+export const CLOCK = { cx: 728, cy: 168, r: 80 }; // the room clock; the zoom panel draws the same face larger
 export const CLOCK_TIME = { hour: 4, minute: 20, second: 45 };
 
 const TAU = Math.PI * 2;
@@ -102,7 +102,7 @@ function paintLighthousePicture(ctx, x, y, w, h) {
   ctx.fillStyle = linear(ctx, 0, y, 0, y + h, [[0, '#f0a560'], [0.45, '#e8806a'], [0.62, '#5a3a78'], [1, '#14284e']]);
   ctx.fillRect(x, y, w, h);
   ctx.fillStyle = '#ffd88a';
-  ctx.beginPath(); ctx.arc(x + w * 0.74, y + h * 0.42, 15, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.arc(x + w * 0.8, y + h * 0.38, 11, 0, TAU); ctx.fill();
   // sea
   ctx.fillStyle = linear(ctx, 0, y + h * 0.6, 0, y + h, [[0, '#2a3f78'], [1, '#0e1a3a']]);
   ctx.fillRect(x, y + h * 0.6, w, h * 0.4);
@@ -110,30 +110,30 @@ function paintLighthousePicture(ctx, x, y, w, h) {
   for (let i = 0; i < 8; i += 1) { ctx.beginPath(); ctx.moveTo(x + 10 + i * 22, y + h * 0.68 + (i % 3) * 9); ctx.lineTo(x + 28 + i * 22, y + h * 0.68 + (i % 3) * 9); ctx.stroke(); }
   // rock and tower
   ctx.fillStyle = '#1a1220';
-  ctx.beginPath(); ctx.moveTo(x + 30, y + h); ctx.lineTo(x + 52, y + h * 0.7); ctx.lineTo(x + 120, y + h * 0.7); ctx.lineTo(x + 150, y + h); ctx.fill();
-  const tx = x + 86;
+  ctx.beginPath(); ctx.moveTo(x + 30, y + h); ctx.lineTo(x + 50, y + h * 0.7); ctx.lineTo(x + 112, y + h * 0.7); ctx.lineTo(x + 140, y + h); ctx.fill();
+  const tx = x + 80;
   for (let i = 0; i < 5; i += 1) {
     ctx.fillStyle = i % 2 ? '#c8283a' : '#f4ecd8';
-    const top = y + h * 0.7 - (i + 1) * 13;
-    ctx.beginPath(); ctx.moveTo(tx - 16 + i * 1.5, top + 13); ctx.lineTo(tx + 16 - i * 1.5, top + 13); ctx.lineTo(tx + 14.5 - i * 1.5, top); ctx.lineTo(tx - 14.5 + i * 1.5, top); ctx.fill();
+    const top = y + h * 0.7 - (i + 1) * 9;
+    ctx.beginPath(); ctx.moveTo(tx - 11 + i * 1.1, top + 9); ctx.lineTo(tx + 11 - i * 1.1, top + 9); ctx.lineTo(tx + 10 - i * 1.1, top); ctx.lineTo(tx - 10 + i * 1.1, top); ctx.fill();
   }
-  const lampY = y + h * 0.7 - 5 * 13 - 14;
+  const lampY = y + h * 0.7 - 5 * 9 - 10;
   ctx.fillStyle = '#ffe9a0';
-  ctx.fillRect(tx - 9, lampY, 18, 14);
+  ctx.fillRect(tx - 6, lampY, 12, 10);
   ctx.fillStyle = '#1a1220';
-  ctx.beginPath(); ctx.moveTo(tx - 12, lampY); ctx.lineTo(tx, lampY - 12); ctx.lineTo(tx + 12, lampY); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(tx - 8, lampY); ctx.lineTo(tx, lampY - 8); ctx.lineTo(tx + 8, lampY); ctx.fill();
   // beam
   ctx.fillStyle = 'rgba(255,240,170,0.32)';
-  ctx.beginPath(); ctx.moveTo(tx + 8, lampY + 6); ctx.lineTo(x + w, lampY - 16); ctx.lineTo(x + w, lampY + 34); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(tx + 8, lampY + 6); ctx.lineTo(x + w, lampY - 10); ctx.lineTo(x + w, lampY + 24); ctx.closePath(); ctx.fill();
   ctx.restore();
 }
 
 /** The painting on its hinge (closed) or swung up out of the way (open), over the wall safe it hides. */
 export function paintPainting(ctx, f) {
-  const x = 572;
-  const y = 284;
-  const w = 196;
-  const h = 146;
+  const x = 640;
+  const y = 268;
+  const w = 176;
+  const h = 96;
   if (f.painting) {
     // painting flipped up: a thin slanted strip near the top of the recess
     ctx.fillStyle = 'rgba(0,0,0,0.4)';
@@ -167,10 +167,10 @@ export function paintPainting(ctx, f) {
 /** The steel wall safe behind the painting: shown only once the painting has swung up. */
 export function paintSafe(ctx, f) {
   if (!f.painting) return;
-  const x = 590;
-  const y = 298;
-  const w = 160;
-  const h = 120;
+  const x = 650;
+  const y = 272;
+  const w = 154;
+  const h = 92;
   ctx.fillStyle = '#0c0a10';
   ctx.fillRect(x - 10, y - 8, w + 20, h + 16);
   if (f.safe) {
@@ -192,15 +192,9 @@ export function paintSafe(ctx, f) {
   const rv = [[x + 12, y + 12], [x + w - 12, y + 12], [x + 12, y + h - 12], [x + w - 12, y + h - 12]];
   rv.forEach(([rx, ry]) => { ctx.fillStyle = '#d6dde5'; ctx.beginPath(); ctx.arc(rx, ry, 3.4, 0, TAU); ctx.fill(); });
   // dial
-  drawDial(ctx, x + w / 2 - 14, y + h / 2, 38, 0, true);
+  drawDial(ctx, x + w / 2 - 16, y + h / 2, 33, 0, true);
   ctx.fillStyle = '#c9983a';
-  ctx.fillRect(x + w - 40, y + h / 2 - 5, 28, 10);
-  ctx.fillStyle = '#e8e0c8';
-  ctx.fillRect(x + 22, y + h - 28, 44, 12);
-  ctx.fillStyle = '#4a3a20';
-  ctx.font = '700 8px Georgia, serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('QUILL & SONS', x + 44, y + h - 19);
+  ctx.fillRect(x + w - 34, y + h / 2 - 5, 24, 10);
 }
 
 /** A rotary dial of radius r at (cx, cy) showing the number `value` (0-59) at the top; `small` skips the numerals. */
@@ -345,8 +339,4 @@ export function paintProps(ctx, f) {
   paintChest(ctx, f);
   paintDoor(ctx, f);
   drawClockFace(ctx, CLOCK.cx, CLOCK.cy, CLOCK.r);
-  // a little brass chain and weights under the clock, purely decoration, and a sconce shadow
-  ctx.strokeStyle = 'rgba(0,0,0,0.25)';
-  ctx.lineWidth = 6;
-  ctx.beginPath(); ctx.arc(CLOCK.cx + 8, CLOCK.cy + 10, CLOCK.r + 4, 0, TAU); ctx.stroke();
 }

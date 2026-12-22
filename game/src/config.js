@@ -19,7 +19,7 @@ export const PAL = {
 };
 
 /** The HUD bands: the top bar and the inventory bar sit over the painted room. */
-export const HUD = { topH: 62, invY: 648, slot: 64, slotGap: 10 };
+export const HUD = { topH: 62, invY: 640, slot: 64, slotGap: 10 };
 
 /** Clickable things, in the order Tab cycles them. `safe` only exists once the painting has swung up. */
 export const SPOTS = [
@@ -28,14 +28,14 @@ export const SPOTS = [
   { id: 'owls', x: 326, y: 116, w: 178, h: 78, name: 'Three owls' },
   { id: 'book', x: 432, y: 306, w: 40, h: 96, name: 'Crooked red book' },
   { id: 'shelf', x: 304, y: 84, w: 222, h: 470, name: 'Bookcase' },
-  { id: 'clock', x: 580, y: 92, w: 180, h: 180, name: 'Wall clock' },
-  { id: 'painting', x: 572, y: 284, w: 196, h: 146, name: 'Lighthouse painting' },
-  { id: 'safe', x: 590, y: 298, w: 160, h: 120, name: 'Wall safe (dial)' },
+  { id: 'clock', x: 638, y: 84, w: 180, h: 168, name: 'Wall clock' },
+  { id: 'painting', x: 628, y: 260, w: 200, h: 118, name: 'Lighthouse painting' },
+  { id: 'safe', x: 644, y: 264, w: 168, h: 108, name: 'Wall safe (dial)' },
   { id: 'candles', x: 536, y: 372, w: 124, h: 100, name: 'Candelabra' },
   { id: 'hourglass', x: 684, y: 392, w: 132, h: 80, name: 'Hourglasses' },
   { id: 'chart', x: 884, y: 124, w: 144, h: 184, name: 'Star chart' },
   { id: 'door', x: 1056, y: 88, w: 180, h: 460, name: 'Exit door (keyhole)' },
-  { id: 'rug', x: 470, y: 566, w: 420, h: 80, name: 'Rug' },
+  { id: 'rug', x: 440, y: 552, w: 470, h: 86, name: 'Rug' },
 ];
 
 export function spotAt(x, y, flags) {

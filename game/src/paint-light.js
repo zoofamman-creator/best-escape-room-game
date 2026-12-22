@@ -58,7 +58,7 @@ export function paintLight(ctx, t, f) {
   const k = SHEET_W / W;
   // moon shaft from the window down to the floor
   const mg = s.createLinearGradient(110 * k, 130 * k, 460 * k, 560 * k);
-  mg.addColorStop(0, 'rgba(120,160,255,0.42)');
+  mg.addColorStop(0, 'rgba(120,160,255,0.25)');
   mg.addColorStop(1, 'rgba(120,160,255,0.0)');
   s.fillStyle = mg;
   s.beginPath(); s.moveTo(96 * k, 130 * k); s.lineTo(236 * k, 130 * k); s.lineTo(620 * k, 640 * k); s.lineTo(360 * k, 640 * k); s.fill();
@@ -66,7 +66,7 @@ export function paintLight(ctx, t, f) {
   CANDLE_FLAMES.forEach(([x, y], i) => {
     const wob = 1 + Math.sin(t * 7 + i * 1.9) * 0.06;
     const g = s.createRadialGradient(x * k, y * k, 0, x * k, y * k, 150 * k * wob);
-    g.addColorStop(0, 'rgba(255,170,70,0.40)');
+    g.addColorStop(0, 'rgba(255,160,60,0.15)');
     g.addColorStop(1, 'rgba(255,120,30,0)');
     s.fillStyle = g;
     s.fillRect(0, 0, SHEET_W, SHEET_H);
@@ -74,7 +74,7 @@ export function paintLight(ctx, t, f) {
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   ctx.imageSmoothingEnabled = true;
-  ctx.globalAlpha = 0.85;
+  ctx.globalAlpha = 0.8;
   ctx.drawImage(sheet, 0, 0, W, H);
   ctx.restore();
   CANDLE_FLAMES.forEach(([x, y], i) => flame(ctx, x, y, t, i));
